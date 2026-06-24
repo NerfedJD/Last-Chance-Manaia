@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm Sorry</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 20px 60px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  text-align: center;
+  color: #444;
+  background: none;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(to bottom, #ffe4ec, #ffffff);
+}
+
+   .container {
+  max-width: 380px;
+  width: 100%;
+  background: rgba(255,255,255,0.7);
+  border-radius: 20px;
+  padding: 25px;
+  margin-top: 20px;
+  margin-bottom: 40px;
+}
+
+    h1 {
+      font-size: 2rem;
+      color: #e88ca4;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 25px;
+      background-color: #e88ca4;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    button:hover {
+      box-shadow: 0 4px 12px rgba(232, 140, 164, 0.4);
+    }
+
+    .hidden-message {
+      margin-top: 20px;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .show {
+      opacity: 1;
+    }
+
+    footer {
+      margin-top: 50px;
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 14px;
+      color: rgba(232, 140, 164, 0.5);
+      animation: floatUp 10s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+<audio id="music">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="intro">
+
+  <h1>Aura, Athena, Manaia, Mazey Wazey, 3 Eyes, Ninja</h1>
+
+  <button onclick="startExperience()">
+    Open When You're Ready ❤️
+  </button>
+
+</div>
+
+<div class="container" id="letter" style="display:none;">
+
+  <h1>For You</h1>
+
+  <p>I will never forget the day I started talking to you.</p>
+
+  <p>It was around 9pm when I joined Borny livestream, and I saw you there talking about whamming everyone.</p>
+
+  <p>I never thought you would reply to one of my comments, but you did… and that’s when things started.</p>
+
+  <p>Wow, I will always remember that night.</p>
+
+  <p>At that time, you were just someone new in my life, and I had no idea that little by little, you would become someone who means so much to me.</p>
+
+  <p>I never expected our conversations to become my favorite part of the day, or your smile to bring me peace, or your presence to matter this much.</p>
+
+  <p>But somewhere between all the late-night talks, laughter, and moments we shared…</p>
+
+  <p>I fell for you ❤️</p>
+
+  <button onclick="showMessage()">Tap Me ❤️</button>
+
+  <div id="message" class="hidden-message">
+    <p>I’m sorry for everything I put you through, Cutie ❤️</p>
+  </div>
+
+  <footer>
+    Te amo Babe
+  </footer>
+
+</div>
+<script>
+  function startExperience() {
+    document.getElementById("music").play();
+
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("letter").style.display = "block";
+
+    window.scrollTo(0, 0);
+  }
+
+  function showMessage() {
+    document.getElementById("message").classList.add("show");
+  }
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 10000);
+  }
+
+  setInterval(createHeart, 2000);
+</script>
+
+</body>
+</html>
